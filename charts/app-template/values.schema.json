@@ -49,6 +49,9 @@
             },
             "priorityClassName": {
               "type": "string"
+            },
+            "runtimeClassName": {
+              "type": "string"
             }
           }
         },
@@ -696,6 +699,9 @@
             "type": "array"
           },
           "priorityClassName": {
+            "type": "string"
+          },
+          "runtimeClassName": {
             "type": "string"
           }
         }
