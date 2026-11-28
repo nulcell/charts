@@ -40,6 +40,11 @@ tests:
       - equal:
           path: spec.template.spec.containers[0].env
           value: [{name: A, value: portfolio}, {name: Z, value: "1"}]
+  - it: sets the pod runtime class
+    set:
+      workloads.a: {runtimeClassName: kata, containers: {a: {image: {repository: x}}}}
+    asserts:
+      - equal: {path: spec.template.spec.runtimeClassName, value: kata}
   - it: wraps a cronjob pod in a jobTemplate with OnFailure
     set:
       workloads.a: {type: cronjob, schedule: "@daily", containers: {a: {image: {repository: x}}}}

@@ -27,6 +27,7 @@ defaults:
     affinity: {}
     topologySpreadConstraints: []
     priorityClassName: ""
+    runtimeClassName: ""  # e.g. a sandboxed runtime (kata, gvisor) for untrusted code
   container:
     image:
       pullPolicy: IfNotPresent

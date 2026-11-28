@@ -20,7 +20,8 @@ jobs:
         run: ct lint --config ct.yaml
       - name: helm unittest
         run: |
-          helm plugin install https://github.com/helm-unittest/helm-unittest
+          # Helm 4 verifies plugins by default; a git source can't be verified.
+          helm plugin install --verify=false https://github.com/helm-unittest/helm-unittest
           for chart in charts/*/; do [ -d "$chart/tests" ] && helm unittest "$chart"; done
       - name: kubeconform
         run: |
