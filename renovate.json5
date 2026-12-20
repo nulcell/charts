@@ -1,33 +1,50 @@
 {
-  $schema: "https://docs.renovatebot.com/renovate-schema.json",
-  extends: ["config:recommended"],
-  dependencyDashboard: true,
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  extends: [
+    'config:recommended',
+  ],
+  dependencyDashboard: {
+    enabled: true,
+  },
   dependencyDashboardApproval: false,
-  timezone: "Europe/Amsterdam",
+  timezone: 'Europe/Amsterdam',
   prConcurrentLimit: 0,
   prHourlyLimit: 0,
-  prCreation: "immediate",
-  labels: ["renovate"],
-  semanticCommits: "enabled",
-
+  prCreation: 'immediate',
+  labels: [
+    'renovate',
+  ],
+  semanticCommits: 'enabled',
   packageRules: [
     {
-      matchUpdateTypes: ["major", "minor"],
-      semanticCommitType: "feat",
+      matchUpdateTypes: [
+        'major',
+        'minor',
+      ],
+      semanticCommitType: 'feat',
     },
     {
-      matchUpdateTypes: ["patch", "digest"],
-      semanticCommitType: "fix",
+      matchUpdateTypes: [
+        'patch',
+        'digest',
+      ],
+      semanticCommitType: 'fix',
     },
     {
-      matchManagers: ["github-actions"],
-      groupName: "github actions",
-      semanticCommitScope: "ci",
+      matchManagers: [
+        'github-actions',
+      ],
+      groupName: 'github actions',
+      semanticCommitScope: 'ci',
       enabled: false,
     },
     {
-      matchManagers: ["mise"],
-      matchFileNames: [".mise.toml"],
+      matchManagers: [
+        'mise',
+      ],
+      matchFileNames: [
+        '.mise.toml',
+      ],
       enabled: true,
     },
   ],
